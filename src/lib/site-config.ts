@@ -8,7 +8,6 @@ export const LEGAL_LAST_UPDATED = "September 7, 2026";
 /** The company behind the product, shown on the contact page. */
 export const COMPANY = {
   name: "AnoFamous",
-  logo: { src: "/brand/anofamous.webp", width: 900, height: 216 },
   facebookUrl: "https://www.facebook.com/profile.php?id=61595556236590",
   linkedinUrl: "https://www.linkedin.com/company/anofamous",
   email: "team.anofamous@gmail.com",
