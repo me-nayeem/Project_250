@@ -3,11 +3,6 @@ import "katex/dist/katex.min.css";
 
 const INLINE_MATH = /\$([^$]+)\$/g;
 
-/**
- * Text with inline LaTeX between single dollar signs, e.g. "রোধ $4\Omega$ হলে…".
- * Plain text stays as React text (escaped); only the maths goes through KaTeX, whose
- * output is safe HTML. A formula KaTeX can't parse is shown as its source instead.
- */
 export function MathText({ text, className = "" }: { text: string; className?: string }) {
   if (!text.includes("$")) {
     return <span className={`whitespace-pre-line ${className}`}>{text}</span>;

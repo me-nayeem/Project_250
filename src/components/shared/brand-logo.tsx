@@ -14,8 +14,6 @@ export function BrandLogo({
   className?: string;
 }) {
   const { mark, text } = SIZES[size];
-  // the mark is 256×239, so the height never comes out whole; pinning both sides in CSS
-  // keeps the rendered size equal to the attributes (object-contain absorbs the rounding)
   const height = Math.round((mark * 239) / 256);
 
   return (

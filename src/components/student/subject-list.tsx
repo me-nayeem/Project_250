@@ -14,7 +14,6 @@ export function SubjectList({
 }: {
   data: StudentDashboardData;
   subscribedKeys: string[];
-  /** visitor who isn't signed in: cards without progress */
   guest?: boolean;
 }) {
   const { track, topicProgressByTopicId, chapterMasteryByChapterId } = data;
@@ -38,7 +37,6 @@ export function SubjectList({
     };
   });
 
-  // HSC subjects that aren't on the platform yet; each disappears once the track gets the real one.
   const upcoming: UpcomingSubjectCardData[] =
     track?.level === "HSC"
       ? HSC_UPCOMING_SUBJECTS.filter(

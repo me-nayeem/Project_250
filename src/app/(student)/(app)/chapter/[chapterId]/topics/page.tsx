@@ -18,7 +18,6 @@ export default async function ChapterTopicsPage({
     <div className="max-w-3xl">
       <ChapterSubpageHeader section="topics" chapter={chapter} />
 
-      {/* waitlist for topic exams & videos; once joined, the button is replaced for good */}
       <section className="card-surface mb-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="bg-gold/10 text-gold flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">

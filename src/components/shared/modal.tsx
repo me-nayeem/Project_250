@@ -4,10 +4,6 @@ import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
-/**
- * Dialog rendered into <body> through a portal, so it is never trapped inside a
- * transformed / overflow-hidden parent (e.g. the floating cards).
- */
 export function Modal({
   open,
   onClose,
@@ -23,8 +19,6 @@ export function Modal({
 }) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
-  // Callers usually pass an inline function; keep the latest one without re-running the effect
-  // (re-running would steal focus from inputs inside the dialog on every render).
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;

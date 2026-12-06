@@ -24,7 +24,6 @@ export default async function DashboardPage() {
   );
 }
 
-/** Visitors: the same subject cards, without progress, and a sign-in prompt. */
 async function GuestDashboard({ trackId }: { trackId: string | null }) {
   const data = trackId
     ? await getStudentDashboardData(trackId, null)
@@ -62,7 +61,6 @@ async function StudentDashboard({ viewer }: { viewer: Extract<Viewer, { kind: "s
   const [data, notices, { streakResult, levelUpResult }, subscribedKeys] = await Promise.all([
     getStudentDashboardData(profile.trackId, profile.id),
     getUnreadChapterReviewNotices(user.id),
-    // one transaction, in order: the streak bonus can raise the level, so check level-up after it
     prisma.$transaction(async (tx) => {
       const streakResult = await evaluateStreak(tx, profile.id, new Date());
       const levelUpResult = await evaluateLevelUpForDisplay(tx, profile.id);

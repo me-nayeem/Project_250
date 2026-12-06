@@ -12,12 +12,10 @@ import {
 } from "lucide-react";
 
 export type SubjectArt = {
-  /** Transparent cut-out illustration in /public/subjects, or null for the fallback emblem. */
   image: string | null;
   icon: LucideIcon;
 };
 
-// Matched against the subject name (English or Bangla), first match wins.
 const SUBJECT_ART: { match: RegExp; art: SubjectArt }[] = [
   {
     match: /math|গণিত/i,
@@ -44,7 +42,6 @@ const SUBJECT_ART: { match: RegExp; art: SubjectArt }[] = [
     art: { image: "/subjects/english.webp", icon: BookA },
   },
   {
-    // no illustration yet — the card shows the icon large instead
     match: /\bict\b|information|তথ্য/i,
     art: { image: null, icon: Cpu },
   },

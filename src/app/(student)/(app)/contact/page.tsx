@@ -21,7 +21,6 @@ const CHANNELS = [
   },
   {
     label: "WhatsApp",
-    // +8801879333905 → +880 1879-333905
     value: COMPANY.whatsapp.replace(/^\+880(\d{4})(\d{6})$/, "+880 $1-$2"),
     href: `https://wa.me/${COMPANY.whatsapp.replace(/\D/g, "")}`,
     icon: WhatsappIcon,

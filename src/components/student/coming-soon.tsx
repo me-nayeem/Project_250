@@ -4,7 +4,6 @@ import type { FeatureKey } from "@/lib/coming-soon";
 import { NotifyMeButton } from "@/components/shared/notify-me-button";
 import { backPillClass } from "@/components/shared/classes";
 
-/** Themed "coming soon" panel, optionally with a "Notify me" waitlist button. */
 export function ComingSoonPanel({
   emoji = "⏳",
   title,

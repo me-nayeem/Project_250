@@ -18,7 +18,6 @@ export default async function ChapterDetailPage({
     await getChapterForViewer(chapterId);
   const guest = viewer.kind === "guest";
 
-  // visitors: every section opens through login, so there is nothing to lock or subscribe yet
   const [hasCoreAccess, subscribedKeys] = guest
     ? [true, [] as string[]]
     : await Promise.all([

@@ -9,7 +9,6 @@ export function ChapterCard({
   index,
 }: {
   chapter: { id: string; name: string };
-  /** the signed-in student's progress; left out for visitors */
   progress?: { percent: number; status: MasteryStatus };
   index: number;
 }) {

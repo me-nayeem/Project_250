@@ -3,7 +3,6 @@ import { LogIn, Sparkles } from "lucide-react";
 import { buttonGoldClass } from "@/components/shared/classes";
 import { loginHref } from "@/lib/login-redirect";
 
-/** Shown to visitors in place of student-only content; signing in returns them to `returnTo`. */
 export function SignInBanner({
   returnTo,
   title = "Sign in to track your progress",

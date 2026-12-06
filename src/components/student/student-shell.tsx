@@ -39,7 +39,6 @@ export function StudentShell({
   email?: string | null;
   image?: string | null;
   isProActive: boolean;
-  /** visitor who isn't signed in: sign-in buttons instead of account and sign-out */
   guest?: boolean;
   children: React.ReactNode;
 }) {

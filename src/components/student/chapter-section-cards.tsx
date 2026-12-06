@@ -10,18 +10,12 @@ import type { FeatureKey } from "@/lib/coming-soon";
 export type ChapterSectionCard = {
   key: ChapterSectionKey;
   subtitle: string;
-  /** open: navigates to href · locked: Pro-only for this chapter · soon: not built yet */
   state: "open" | "locked" | "soon";
   href?: string;
-  /** soon cards: waitlist this card's "Notify me" button joins */
   featureKey?: FeatureKey;
   subscribed?: boolean;
 };
 
-/**
- * `guest`: visitor who isn't signed in. Cards still link to their sections (the proxy sends
- * the visitor through login and back), and "Notify me" becomes a sign-in link.
- */
 export function ChapterSectionCards({
   cards,
   guest = false,

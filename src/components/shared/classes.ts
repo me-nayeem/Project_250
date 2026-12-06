@@ -14,9 +14,7 @@ export const buttonGhostClass =
   "text-text-secondary hover:text-foreground text-xs underline-offset-4 hover:underline disabled:opacity-60";
 export const backPillClass =
   "text-text-secondary hover:text-foreground relative inline-flex max-w-full items-center gap-1 rounded-full border border-white/8 bg-white/4 py-1 pr-3 pl-2 text-xs transition-colors hover:bg-white/8";
-/** Small neutral tag, e.g. "12 questions". */
 export const chipClass =
   "text-foreground/80 inline-flex items-center gap-1 rounded-full bg-white/6 px-2.5 py-0.5 text-xs font-medium";
-/** Emoji tile used in page headers. */
 export const headerTileClass =
   "card-well flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl leading-none";

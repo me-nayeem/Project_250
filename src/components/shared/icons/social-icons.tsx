@@ -1,5 +1,3 @@
-// Brand marks (Simple Icons paths); lucide no longer ships brand icons.
-
 export function FacebookIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

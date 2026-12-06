@@ -3,7 +3,6 @@ import type { Viewer } from "@/lib/viewer";
 import { StudentShell } from "./student-shell";
 import { FloatingCalculator } from "./floating-calculator";
 
-/** Student app chrome (sidebar, top bar, bottom nav, calculator) for a student or a visitor. */
 export async function StudentFrame({
   viewer,
   children,

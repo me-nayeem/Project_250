@@ -1,4 +1,3 @@
-/** Every coming-soon feature a student can join the waitlist for ("Notify me"). */
 export const COMING_SOON_FEATURES = {
   "subject:bangla": "Bangla",
   "subject:english": "English",
@@ -16,10 +15,6 @@ export function isFeatureKey(value: string): value is FeatureKey {
   return Object.prototype.hasOwnProperty.call(COMING_SOON_FEATURES, value);
 }
 
-/**
- * HSC subjects not on the platform yet. Shown on the dashboard as "coming soon" cards
- * until the track gets a real subject whose name matches.
- */
 export const HSC_UPCOMING_SUBJECTS: {
   featureKey: FeatureKey;
   name: string;

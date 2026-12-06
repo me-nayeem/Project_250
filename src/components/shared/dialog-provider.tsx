@@ -74,13 +74,11 @@ function ConfirmDialog({
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    // Destructive actions default focus to Cancel so Enter can't delete by accident.
     (destructive ? cancelRef : confirmRef).current?.focus();
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onSettle(false);
       if (e.key === "Tab") {
-        // keep focus inside the two buttons
         const order = [cancelRef.current, confirmRef.current];
         const index = order.indexOf(document.activeElement as HTMLButtonElement);
         e.preventDefault();
@@ -92,7 +90,6 @@ function ConfirmDialog({
       document.removeEventListener("keydown", onKeyDown);
       previouslyFocused?.focus?.();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

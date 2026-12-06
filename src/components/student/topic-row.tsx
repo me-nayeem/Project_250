@@ -61,7 +61,6 @@ export function TopicRow({
         <div className="subject-card-face subject-card-face--panel">
           <div className="subject-card-inner p-3.5 sm:p-4">
             <div className="flex items-center gap-3">
-              {/* topic number tile: turns into a green check when all three checks are done */}
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-semibold tabular-nums ${
                   allDone

@@ -1,10 +1,8 @@
-/** Thin solid-gold progress bar. */
 export function ProgressBar({
   percent,
   className = "h-1",
 }: {
   percent: number;
-  /** height and any layout classes */
   className?: string;
 }) {
   return (

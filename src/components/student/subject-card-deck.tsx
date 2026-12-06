@@ -33,7 +33,6 @@ export type UpcomingSubjectCardData = {
   subscribed: boolean;
 };
 
-/** Visitor who isn't signed in: no progress numbers, and "Notify me" asks them to sign in. */
 const GuestContext = createContext(false);
 
 export function SubjectCardDeck({
@@ -47,7 +46,6 @@ export function SubjectCardDeck({
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
-  // Escape or a tap outside the open card flips it back.
   useEffect(() => {
     if (!openId) return;
 
@@ -86,7 +84,6 @@ export function SubjectCardDeck({
             index={subjects.length + index}
           />
         ))}
-        <PorisshromiCard index={subjects.length + upcoming.length} />
       </div>
     </GuestContext>
   );
@@ -107,7 +104,6 @@ function SubjectCard({
   const guest = useContext(GuestContext);
   const frontRef = useRef<HTMLButtonElement>(null);
   const backRef = useRef<HTMLDivElement>(null);
-  // Only move focus when this card was flipped by the user, not when another card closes it.
   const focusOnChange = useRef(false);
 
   useEffect(() => {
@@ -134,7 +130,6 @@ function SubjectCard({
       data-flipped={flipped}
       className="subject-card"
       style={
-        // stagger the idle float so the cards don't bob in unison
         { "--float-delay": `${-(index % 4) * 1.3}s` } as React.CSSProperties
       }
     >
@@ -153,7 +148,6 @@ function SubjectCard({
             }
             className="deck-face subject-card-face--front @container"
           >
-            {/* the first two rows are above the fold on phones and hold the page's LCP image */}
             <CardFront subject={subject} art={art} eager={index < 4} />
           </button>
 
@@ -170,7 +164,6 @@ function SubjectCard({
   );
 }
 
-/** Subject illustration on its inset panel; falls back to the subject icon. */
 function ArtPanel({
   art,
   muted = false,
@@ -191,7 +184,6 @@ function ArtPanel({
             alt=""
             fill
             sizes="(min-width: 1280px) 220px, (min-width: 1024px) 26vw, 40vw"
-            // flat illustrations show compression blur at the default 75
             quality={90}
             loading={eager ? "eager" : undefined}
             className="object-contain"
@@ -320,7 +312,6 @@ function CardBack({ subject, onClose }: { subject: SubjectCardData; onClose: () 
   );
 }
 
-/** Subject that isn't on the platform yet: same card, no flip, with a "Notify me" button. */
 function UpcomingSubjectCard({
   subject,
   index,
@@ -364,7 +355,6 @@ function UpcomingSubjectCard({
   );
 }
 
-/** Promo for our admission MCQ game: same card shape, gold edge, links out once it's live. */
 function PorisshromiCard({ index }: { index: number }) {
   const url = PORISSHROMI.url;
 

@@ -1,6 +1,5 @@
 type AngleMode = "DEG" | "RAD";
 
-/** "Syntax" = the expression can't be read; "Math" = it can, but has no real answer (÷0, √-1…). */
 class CalcError extends Error {
   constructor(public readonly kind: "Syntax" | "Math") {
     super(`${kind} error`);
@@ -10,7 +9,6 @@ class CalcError extends Error {
 const FUNCTIONS = new Set(["sin", "cos", "tan", "asin", "acos", "atan", "log", "ln", "sqrt"]);
 const CONSTANTS: Record<string, number> = { pi: Math.PI, e: Math.E };
 
-/** Results this close to zero are floating-point noise (e.g. sin 180° = 1.2e-16). */
 const EPSILON = 1e-12;
 
 type Token =
@@ -35,8 +33,6 @@ function tokenize(input: string): Token[] {
     }
 
     if (/[a-zA-Z]/.test(c)) {
-      // "Ans" and function names are whole words; anything else is split into single
-      // letters so "pie" can't be mistaken for one word ("pi·e" is handled below).
       const word = /^(Ans|asin|acos|atan|sin|cos|tan|log|ln|sqrt|pi|e)/.exec(s.slice(i));
       if (!word) throw new CalcError("Syntax");
       tokens.push({ type: "ident", value: word[1] });
@@ -65,19 +61,6 @@ function factorial(n: number): number {
 
 const snap = (value: number) => (Math.abs(value) < EPSILON ? 0 : value);
 
-/**
- * Evaluates a calculator expression.
- *
- * Grammar (loosest to tightest):
- *   expression := term (("+" | "-") term)*
- *   term       := unary (("*" | "/") unary | power)*   — the bare `power` is implicit ×: 2π, 3(4)
- *   unary      := ("-" | "+") unary | power             — so -2^2 = -(2^2)
- *   power      := postfix ("^" unary)?                  — right-associative, 2^-1 allowed
- *   postfix    := primary ("!" | "%")*                  — 5! and 50% (= 0.5)
- *   primary    := number | Ans | π | e | fn "(" expression ")" | "(" expression ")"
- *
- * Missing closing brackets are added automatically, like a hand calculator.
- */
 export function evaluateExpression(
   input: string,
   angleMode: AngleMode,
@@ -199,7 +182,6 @@ export function evaluateExpression(
       case "cos":
         return snap(Math.cos(toRadians(arg)));
       case "tan": {
-        // tan 90°, tan 270°… are undefined rather than a huge number
         if (Math.abs(Math.cos(toRadians(arg))) < EPSILON) throw new CalcError("Math");
         return snap(Math.tan(toRadians(arg)));
       }
@@ -230,9 +212,8 @@ export function evaluateExpression(
   return result;
 }
 
-/** 12 significant digits, scientific notation only for very large or very small values. */
 export function formatNumber(value: number): string {
-  if (value === 0) return "0"; // also turns -0 into 0
+  if (value === 0) return "0";
   const abs = Math.abs(value);
   if (abs >= 1e15 || abs < 1e-9) {
     const [mantissa, exponent] = value.toExponential(9).split("e");

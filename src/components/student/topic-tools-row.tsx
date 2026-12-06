@@ -1,6 +1,5 @@
 import { ClipboardList, PlayCircle, type LucideIcon } from "lucide-react";
 
-/** One topic on the chapter's Topics page, with its (not yet available) exam and video. */
 export function TopicToolsRow({ name, index }: { name: string; index: number }) {
   return (
     <div

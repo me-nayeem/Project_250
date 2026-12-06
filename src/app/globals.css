@@ -125,10 +125,6 @@ body {
   animation-play-state: paused;
 }
 
-/* ── Cards ─────────────────────────────────────────────────────────
-   One clean look everywhere: dark surface, hairline border, soft shadow,
-   gold only as an accent. In the components layer so utilities can override. */
-
 @layer components {
   .card-surface,
   .subject-card-face,
@@ -141,7 +137,6 @@ body {
       0 18px 36px -18px rgb(0 0 0 / 0.8);
   }
 
-  /* inset panel for artwork, emoji and logos */
   .card-well {
     background:
       radial-gradient(75% 65% at 50% 42%, rgb(255 255 255 / 0.07), transparent 72%),
@@ -152,14 +147,11 @@ body {
     position: relative;
   }
 
-  /* Lives between the card and the flipping body so the idle float and the flip
-     don't fight over `transform`; perspective sits here so the flip keeps its depth. */
   .subject-card-float {
     perspective: 1400px;
     transition: translate 0.3s ease-out;
   }
 
-  /* soft ground shadow that tightens as the card rises */
   .subject-card::after {
     content: "";
     position: absolute;
@@ -220,7 +212,6 @@ body {
     transform: rotateY(180deg);
   }
 
-  /* auto-height face: grows with its content instead of filling a fixed aspect box */
   .subject-card-face--panel {
     position: relative;
     inset: auto;
@@ -233,7 +224,6 @@ body {
     border-radius: calc(1.25rem - 1px);
   }
 
-  /* list rows float less */
   .subject-card--row {
     --float-amp: 4px;
   }
@@ -246,12 +236,10 @@ body {
   }
 
   @media (hover: hover) {
-    /* `translate` composes with the float animation's `transform` */
     .subject-card:not(.subject-card--soon):hover .subject-card-float {
       translate: 0 -4px;
     }
 
-    /* only clickable cards get the gold edge */
     a.subject-card:hover .subject-card-face,
     .subject-card:hover :is(a, button).subject-card-face,
     .subject-card:not(.subject-card--soon):hover .deck-face {
@@ -274,7 +262,6 @@ body {
     animation-delay: var(--float-delay, 0s);
   }
 
-  /* hold still while the student is picking a paper */
   .subject-card[data-flipped="true"] .subject-card-float,
   .subject-card[data-flipped="true"]::after {
     animation-play-state: paused;

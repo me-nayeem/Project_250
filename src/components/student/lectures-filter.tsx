@@ -41,7 +41,6 @@ export function LecturesFilter({ options }: { options: TrackFilterOptions }) {
       updateParams({ q: q || undefined });
     }, 350);
     return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
 
   return (

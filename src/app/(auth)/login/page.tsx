@@ -13,7 +13,6 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ callbackUrl?: string }>;
 }) {
-  // where to send the user after signing in (only same-site paths)
   const { callbackUrl } = await searchParams;
   const next = safeCallbackPath(callbackUrl);
 

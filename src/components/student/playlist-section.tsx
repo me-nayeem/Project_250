@@ -38,7 +38,6 @@ function PlaylistCard({ playlist, index }: { playlist: StudentPlaylistCard; inde
         <div>
           <div className="subject-card-face subject-card-face--panel">
             <div className="subject-card-inner @container flex flex-col p-1.5">
-              {/* artwork panel: rating + channel link on top of the YouTube logo */}
               <div className="card-well relative flex h-28 items-center justify-center rounded-[0.95rem] @min-[300px]:h-32">
                 <YoutubeLogo className="w-24 drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)] @min-[300px]:w-28" />
                 <span className="text-foreground/85 absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-medium backdrop-blur-sm">
@@ -61,7 +60,6 @@ function PlaylistCard({ playlist, index }: { playlist: StudentPlaylistCard; inde
                 )}
               </div>
 
-              {/* title + meta */}
               <div className="px-2 pt-3 @min-[300px]:px-2.5">
                 <p className="text-foreground text-sm leading-snug font-semibold @min-[300px]:text-base">
                   {playlist.title}
@@ -83,7 +81,6 @@ function PlaylistCard({ playlist, index }: { playlist: StudentPlaylistCard; inde
                 </p>
               </div>
 
-              {/* actions */}
               <div className="mt-3 grid grid-cols-2 gap-2 px-1 pb-1">
                 <PlaylistReviewPopover
                   playlistId={playlist.id}

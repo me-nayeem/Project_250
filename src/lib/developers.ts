@@ -17,13 +17,5 @@ export const DEVELOPERS: Developer[] = [
     githubUrl: "https://github.com/me-nayeem",
     email: "menayeemahmed100@gmail.com",
     phone: "01879333905",
-  },
-  {
-    name: "MD Sahariaj Hosen",
-    role: "Business model",
-    linkedinUrl: "https://www.linkedin.com/in/sahariaj/",
-    githubUrl: "https://github.com/sahariajf",
-    email: "Mdsahariajhosen@gmail.com",
-    phone: "01774366047",
-  },
+  }
 ];

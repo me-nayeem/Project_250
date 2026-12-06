@@ -4,17 +4,10 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Calculator, Delete, X } from "lucide-react";
 import { evaluateExpression, formatNumber, CalcError, type AngleMode } from "@/lib/calc-eval";
 
-/**
- * How a key behaves when pressed:
- * - value: starts or continues an operand (digits, π, functions, "(")
- * - op: binary operator; replaces a trailing operator instead of stacking
- * - postfix: ! % ) and x², only after a complete operand
- */
 type KeyKind = "value" | "op" | "postfix";
 
 type FnKey = { label: string; insert: string; kind: KeyKind; aria?: string };
 
-/** Function keys; the second entry is what the key does while INV is on. */
 const FN_ROWS: [FnKey, FnKey | null][][] = [
   [
     [
@@ -58,11 +51,9 @@ const FN_ROWS: [FnKey, FnKey | null][][] = [
 
 const OPERATORS = "+-*/^";
 const FUNCTION_TOKEN = /(asin|acos|atan|sin|cos|tan|log|ln|sqrt)\($|(pi|Ans)$/;
-/** An expression ending like this is a complete operand: ! % ) and operators may follow. */
 const ENDS_WITH_OPERAND = /([0-9.)!%e]|pi|Ans)$/;
 const MAX_LENGTH = 120;
 
-/** Internal expression → what the student sees. */
 function prettify(expression: string): string {
   return expression
     .replace(/a(sin|cos|tan)\(/g, "$1⁻¹(")
@@ -85,17 +76,14 @@ export function FloatingCalculator() {
   const [angleMode, setAngleMode] = useState<AngleMode>("DEG");
   const [inverse, setInverse] = useState(false);
   const [ans, setAns] = useState<number | null>(null);
-  // after "=", a digit starts a new calculation while an operator continues from Ans
   const [justEvaluated, setJustEvaluated] = useState(false);
   const expressionRef = useRef<HTMLDivElement>(null);
 
-  // keep the end of a long expression in view
   useEffect(() => {
     const el = expressionRef.current;
     if (el) el.scrollLeft = el.scrollWidth;
   }, [expression]);
 
-  // live answer while typing, shown dimmed until "=" is pressed
   const preview = useMemo(() => {
     if (justEvaluated || !/[-+*/^%!(]|pi|Ans|e/.test(expression.replace(/^-/, ""))) return null;
     try {
@@ -106,7 +94,6 @@ export function FloatingCalculator() {
   }, [expression, angleMode, ans, justEvaluated]);
 
   function press(token: string, kind: KeyKind) {
-    // right after "=", a new operand starts fresh while anything else builds on Ans
     const base = justEvaluated ? (kind === "value" ? "" : "Ans") : expression;
     const next = nextExpression(base, token, kind, ans !== null);
     if (next === null || next.length > MAX_LENGTH) return;
@@ -122,7 +109,6 @@ export function FloatingCalculator() {
     if (!expression) return;
     try {
       const value = evaluateExpression(expression, angleMode, ans);
-      // show the brackets that were closed automatically
       setExpression((prev) => prev + ")".repeat(Math.max(0, unclosedBrackets(prev))));
       setResult(formatNumber(value));
       setAns(value);
@@ -152,7 +138,6 @@ export function FloatingCalculator() {
     setInverse(false);
   }
 
-  // Physical keyboard while open; ignored when the student is typing somewhere else.
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     const target = e.target as HTMLElement | null;
     if (
@@ -212,7 +197,6 @@ export function FloatingCalculator() {
             </div>
           </div>
 
-          {/* display */}
           <div className="card-well mb-3 rounded-2xl px-3.5 pt-2.5 pb-3">
             <div className="text-text-secondary flex h-4 items-center justify-between text-[10px] font-semibold">
               <span>{inverse ? "INV" : ""}</span>
@@ -239,7 +223,6 @@ export function FloatingCalculator() {
             </div>
           </div>
 
-          {/* function keys */}
           <div className="mb-2 grid grid-cols-5 gap-1.5">
             <button
               type="button"
@@ -272,7 +255,6 @@ export function FloatingCalculator() {
             })}
           </div>
 
-          {/* number pad */}
           <div className="grid grid-cols-5 gap-1.5">
             {["7", "8", "9"].map((d) => (
               <DigitKey key={d} digit={d} onPress={press} />
@@ -323,10 +305,6 @@ export function FloatingCalculator() {
   );
 }
 
-/**
- * Applies one key press to the expression, or returns null when the key makes no sense there
- * (e.g. "×" with nothing before it, a second "." in a number, ")" with nothing to close).
- */
 function nextExpression(
   expression: string,
   token: string,
@@ -344,21 +322,18 @@ function nextExpression(
   if (kind === "value") return expression + token;
 
   if (kind === "postfix") {
-    // "Ans" is only a stand-in here when there is a previous answer to use
     if (expression === "Ans" && !hasAns) return null;
     if (!ENDS_WITH_OPERAND.test(expression)) return null;
     if (token === ")" && unclosedBrackets(expression) <= 0) return null;
     return expression + token;
   }
 
-  // binary operator (or "^2")
   if (!expression) {
     if (token === "-") return "-";
     return hasAns ? "Ans" + token : null;
   }
   if (last === "(") return token === "-" ? expression + "-" : null;
   if (OPERATORS.includes(last)) {
-    // allow a negative sign after ×, ÷ or ^ (2×−3); otherwise swap the operator
     if (token === "-" && "*/^".includes(last)) return expression + "-";
     const trimmed = expression.replace(/[-+*/^]+$/, "");
     return trimmed ? trimmed + token : token === "-" ? "-" : null;

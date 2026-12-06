@@ -84,7 +84,6 @@ export function QuizTakingForm({
     }, 1000);
 
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.success]);
 
   const router = useRouter();
@@ -105,13 +104,9 @@ export function QuizTakingForm({
     });
   }
 
-  // While the exam is live, intercept leaving: the browser/phone back button, in-app links,
-  // and refresh/close (the last one can only get the browser's own native prompt).
   useEffect(() => {
     if (!examActive) return;
 
-    // An extra entry on top of the history stack means "back" lands on this same page,
-    // where we can ask first instead of leaving.
     if (!guardPushedRef.current) {
       window.history.pushState(null, "", window.location.href);
       guardPushedRef.current = true;
@@ -140,7 +135,6 @@ export function QuizTakingForm({
       if (url.pathname === window.location.pathname && url.search === window.location.search) {
         return;
       }
-      // Capture phase on document runs before React/Next's own Link handler.
       e.preventDefault();
       e.stopPropagation();
       setLeavePrompt({ kind: "link", href: url.pathname + url.search + url.hash });
@@ -161,14 +155,12 @@ export function QuizTakingForm({
     };
   }, [examActive]);
 
-  // "Submit & leave": submit what's answered, then continue to where the student was going.
   async function confirmLeave() {
     const target = leavePrompt;
     if (!target) return;
     setLeavePrompt(null);
     setLeaving(target);
 
-    // Nothing answered yet: just leave — no attempt is recorded and no retake cooldown starts.
     if (Object.keys(answersRef.current).length === 0) {
       goTo(target);
       return;
@@ -190,7 +182,6 @@ export function QuizTakingForm({
 
   function goTo(target: LeaveTarget) {
     if (target.kind === "back") {
-      // skip our guard entry and the quiz page itself
       window.history.go(-2);
     } else {
       router.push(target.href);
@@ -379,7 +370,6 @@ export function QuizTakingForm({
 
 const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-/** Sticks just under the app top bar: time left (if timed) + how many are answered. */
 function QuizStatusBar({
   secondsLeft,
   answered,

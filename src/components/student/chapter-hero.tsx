@@ -27,7 +27,6 @@ export function ChapterHero({
   topicCount: number;
   status: MasteryStatus;
   hasCoreAccess: boolean;
-  /** visitor who isn't signed in: no progress, and a sign-in button instead of the chapter action */
   guest?: boolean;
 }) {
   const clamped = Math.min(100, Math.max(0, percent));

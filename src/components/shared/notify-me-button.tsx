@@ -9,15 +9,6 @@ import { COMING_SOON_FEATURES, type FeatureKey } from "@/lib/coming-soon";
 import { loginHref } from "@/lib/login-redirect";
 import { useToast } from "@/components/shared/dialog-provider";
 
-/**
- * "Notify me" for a coming-soon feature. Once subscribed the button is replaced
- * by an "on the list" message.
- *
- * - `card`: compact, for small floating cards
- * - `panel`: roomier, for full-width coming-soon panels
- *
- * For a visitor who isn't signed in (`guest`) it is a link to sign in that returns to this page.
- */
 export function NotifyMeButton({
   featureKey,
   initialSubscribed,
@@ -36,7 +27,6 @@ export function NotifyMeButton({
   const featureName = COMING_SOON_FEATURES[featureKey];
 
   function handleClick(e: React.MouseEvent) {
-    // cards may sit inside clickable parents
     e.preventDefault();
     e.stopPropagation();
     startTransition(async () => {
