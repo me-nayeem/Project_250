@@ -28,8 +28,6 @@ import {
 
 const CURRICULUM_PATH = "/admin/curriculum";
 
-// TRACK
-
 export async function createTrack(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const actor = await requireRole(["ADMIN"]);
 
@@ -129,8 +127,6 @@ export async function setTrackArchived(
   return { success: true };
 }
 
-// SUBJECT
-
 export async function createSubject(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const actor = await requireRole(["ADMIN"]);
 
@@ -224,8 +220,6 @@ export async function setSubjectArchived(
   return { success: true };
 }
 
-// PAPER
-
 export async function createPaper(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const actor = await requireRole(["ADMIN"]);
 
@@ -316,8 +310,6 @@ export async function setPaperArchived(
   return { success: true };
 }
 
-// CHAPTER
-
 export async function createChapter(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const actor = await requireRole(["ADMIN"]);
 
@@ -367,7 +359,6 @@ export async function updateChapter(_prev: ActionState, formData: FormData): Pro
   });
   if (!parsed.success) return fieldErrorState(parsed.error);
   const { id, name, order, examWeight, masteryPassPercent, isFreePreview } = parsed.data;
-
 
   try {
     await prisma.$transaction(async (tx) => {
@@ -422,8 +413,6 @@ export async function setChapterArchived(
   revalidatePath(CURRICULUM_PATH);
   return { success: true };
 }
-
-// TOPIC
 
 export async function createTopic(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const actor = await requireRole(["ADMIN"]);

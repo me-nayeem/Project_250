@@ -191,8 +191,6 @@ export async function submitPlaylistReview(
         update: { rating, comment: comment ?? null },
       });
 
-      // Points only on the first review of this playlist by this student —
-      // upsert's update path means an edited review shouldn't re-award.
       if (!existing) {
         await awardPoints(tx, {
           studentId: profile.id,
@@ -691,7 +689,6 @@ export async function updateChapterTip(
   revalidatePath(chapterTipPath(chapterId));
   return { success: true };
 }
-
 
 export async function toggleVideoProgress(
   videoId: string,

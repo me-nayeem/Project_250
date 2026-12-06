@@ -29,7 +29,6 @@ export function EntityForm({
       formRef.current?.reset();
       onSuccess();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   return (

@@ -45,6 +45,7 @@ export const authOptions: AuthOptions = {
             if (!(err instanceof GoUnavailableError)) throw err;
             console.warn(`[go-api] authorize: falling back to Prisma — ${err.message}`);
           }
+          
         }
 
         const { success: withinLimit } = await checkRateLimit(otpVerifyLimiter, email);

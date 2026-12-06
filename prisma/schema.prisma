@@ -30,7 +30,6 @@ model User {
   @@index([role])
 }
 
-/// "Notify me" waitlist for coming-soon features (e.g. "subject:bangla", "routine").
 model FeatureSubscription {
   id         String   @id @default(cuid())
   userId     String
@@ -328,7 +327,6 @@ model ChapterPlaylistVideo {
 
   @@index([playlistId])
 }
-
 
 model PlaylistVideoProgress {
   id          String               @id @default(cuid())

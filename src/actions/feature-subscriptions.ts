@@ -25,8 +25,6 @@ export async function subscribeToFeature(
     return { success: false, error: "Couldn't save that. Please try again." };
   }
 
-  // Notify-me buttons live on many pages; refresh them all so a page the student already
-  // visited doesn't come back from the client cache still showing the button.
   revalidatePath("/", "layout");
 
   return { success: true };

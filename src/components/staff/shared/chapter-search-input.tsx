@@ -25,7 +25,6 @@ export function ChapterSearchInput({ placeholder }: { placeholder?: string }) {
     }, 350);
 
     return () => clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   return (

@@ -60,7 +60,6 @@ export type StudentDashboardData = {
   chapterMasteryByChapterId: Map<string, ChapterMasteryLite>;
 };
 
-/** `studentId` is null for a visitor who isn't signed in: same tree, no progress. */
 export async function getStudentDashboardData(
   trackId: string,
   studentId: string | null
@@ -160,7 +159,6 @@ export type ChapterDetailData = {
   chapterMastery: ChapterMasteryLite | null;
 };
 
-/** `studentId` is null for a visitor who isn't signed in: same chapter, no progress. */
 export async function getChapterDetail(
   chapterId: string,
   studentId: string | null,
@@ -225,7 +223,6 @@ export type PaperDetailData = {
   chapterMasteryByChapterId: Map<string, ChapterMasteryLite>;
 };
 
-/** `studentId` is null for a visitor who isn't signed in: same paper, no progress. */
 export async function getPaperDetail(
   paperId: string,
   studentId: string | null,

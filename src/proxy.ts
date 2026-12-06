@@ -5,10 +5,6 @@ import { safeCallbackPath } from "@/lib/login-redirect";
 
 const PUBLIC_ROUTES = ["/", "/login", "/developer", "/privacy", "/terms", "/dashboard"];
 
-/**
- * Student pages anyone can browse: a paper's chapter list and a chapter's overview.
- * Only the overview itself; every chapter section (/chapter/<id>/lectures, …) needs login.
- */
 const PUBLIC_PATTERNS = [/^\/paper\/[^/]+$/, /^\/chapter\/[^/]+$/];
 
 function isPublicRoute(path: string): boolean {
@@ -33,7 +29,6 @@ export async function proxy(request: NextRequest) {
   }
 
   if (!token) {
-    // come back to this page after signing in
     const login = new URL("/login", request.url);
     login.searchParams.set("callbackUrl", path + request.nextUrl.search);
     return NextResponse.redirect(login);

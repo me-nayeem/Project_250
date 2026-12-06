@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/dal";
 import { getStudentProfile } from "@/lib/student-data";
 
-/** The track shown to visitors who aren't signed in: the oldest active track. */
 export const getPublicTrackId = cache(async (): Promise<string | null> => {
   const track = await prisma.track.findFirst({
     where: { isArchived: false },
@@ -24,10 +23,6 @@ export type Viewer =
     }
   | { kind: "guest"; user: null; profile: null; trackId: string | null };
 
-/**
- * Who is looking at a public student page (dashboard, paper, chapter overview).
- * A signed-in user without a student profile is still sent to onboarding, as before.
- */
 export const getViewer = cache(async (): Promise<Viewer> => {
   const user = await getCurrentUser();
   if (!user) {

@@ -45,7 +45,6 @@ export function QuizQuestionForm({
       formRef.current?.reset();
       onSuccess();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   function updateOption(i: number, value: string) {
